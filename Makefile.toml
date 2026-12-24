@@ -19,12 +19,12 @@ dependencies = ["install-llvm-tools", "install-binutils"]
 
 [tasks.uf2-central]
 command = "cargo"
-args = ["hex-to-uf2", "--input-path", "central.hex", "--output-path", "central.uf2", "--family", "nrf52840"]
+args = ["hex-to-uf2", "--input-path", "central.hex", "--output-path", "central-left.uf2", "--family", "nrf52840"]
 dependencies = ["objcopy-central", "install-hex-to-uf2"]
 
 [tasks.uf2-peripheral]
 command = "cargo"
-args = ["hex-to-uf2", "--input-path", "peripheral.hex", "--output-path", "peripheral.uf2", "--family", "nrf52840"]
+args = ["hex-to-uf2", "--input-path", "peripheral.hex", "--output-path", "peripheral-right.uf2", "--family", "nrf52840"]
 dependencies = ["objcopy-peripheral", "install-hex-to-uf2"]
 
 [tasks.uf2]
