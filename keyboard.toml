@@ -225,6 +225,8 @@ default_tx_power = 8
 [rmk]
 num_ble_profiles = 5
 debounce_time = 3
+# Sleep after 10 minutes of inactivity.
+split_central_sleep_timeout_seconds = 600
 # 8 macros are used; leave headroom for rmk-gui.
 max_macros = 16
 
