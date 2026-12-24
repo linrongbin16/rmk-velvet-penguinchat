@@ -36,12 +36,12 @@ jobs:
       - run: |
           arm-none-eabi-objcopy -O ihex target/thumbv7em-none-eabihf/release/central central.hex
           arm-none-eabi-objcopy -O ihex target/thumbv7em-none-eabihf/release/peripheral peripheral.hex
-          cargo hex-to-uf2 --input-path central.hex --output-path central-left.uf2 --family nrf52840
-          cargo hex-to-uf2 --input-path peripheral.hex --output-path peripheral-right.uf2 --family nrf52840
+          cargo hex-to-uf2 --input-path central.hex --output-path central.uf2 --family nrf52840
+          cargo hex-to-uf2 --input-path peripheral.hex --output-path peripheral.uf2 --family nrf52840
 
       - uses: actions/upload-artifact@v4
         with:
           name: rmk-velvet-penguinchat
           path: |
-            central-left.uf2
-            peripheral-right.uf2
+            central.uf2
+            peripheral.uf2

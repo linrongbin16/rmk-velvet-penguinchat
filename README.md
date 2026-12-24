@@ -122,11 +122,11 @@ Actions workflow):
 ```shell
 cargo objcopy --release --bin central -- -O ihex central.hex
 cargo objcopy --release --bin peripheral -- -O ihex peripheral.hex
-cargo hex-to-uf2 --input-path central.hex --output-path central-left.uf2 --family nrf52840
-cargo hex-to-uf2 --input-path peripheral.hex --output-path peripheral-right.uf2 --family nrf52840
+cargo hex-to-uf2 --input-path central.hex --output-path central.uf2 --family nrf52840
+cargo hex-to-uf2 --input-path peripheral.hex --output-path peripheral.uf2 --family nrf52840
 ```
 
-Flash `central-left.uf2` to the **left** half and `peripheral-right.uf2` to the **right**
+Flash `central.uf2` to the **left** half and `peripheral.uf2` to the **right**
 half. Put a half into bootloader mode by double-tapping reset, or by holding
 `Bootloader` (Fun layer) while connected.
 
