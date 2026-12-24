@@ -228,8 +228,8 @@ debounce_time = 3
 max_macros = 16
 
 [chip.nrf52840]
-# nice!nano v2 uses both DC/DC regulators.
-dcdc_reg0 = true
+# Match Velvet's ZMK build: the REG0 DC/DC inductor may be absent on clones.
+dcdc_reg0 = false
 dcdc_reg1 = true
 
 [split]
