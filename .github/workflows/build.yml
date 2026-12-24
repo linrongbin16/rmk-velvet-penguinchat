@@ -7,6 +7,13 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -16,18 +23,19 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: thumbv7em-none-eabihf
-          components: llvm-tools
+
+      - uses: Swatinem/rust-cache@v2
 
       # p256-cortex-m4-sys compiles a small C/assembly file for Cortex-M4.
       - run: sudo apt-get update && sudo apt-get install -y gcc-arm-none-eabi
 
-      - run: cargo install cargo-binutils cargo-hex-to-uf2
+      - run: cargo install --locked cargo-hex-to-uf2
 
       - run: cargo build --release --bin central --bin peripheral
 
       - run: |
-          cargo objcopy --release --bin central -- -O ihex central.hex
-          cargo objcopy --release --bin peripheral -- -O ihex peripheral.hex
+          arm-none-eabi-objcopy -O ihex target/thumbv7em-none-eabihf/release/central central.hex
+          arm-none-eabi-objcopy -O ihex target/thumbv7em-none-eabihf/release/peripheral peripheral.hex
           cargo hex-to-uf2 --input-path central.hex --output-path central.uf2 --family nrf52840
           cargo hex-to-uf2 --input-path peripheral.hex --output-path peripheral.uf2 --family nrf52840
 
