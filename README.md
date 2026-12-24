@@ -39,8 +39,8 @@ Behavior mapping:
 | ZMK | RMK |
 | --- | --- |
 | `as` auto-shift (170 ms, quick-tap 130 ms) | `TH(..., AS)` profile |
-| `hml` / `hmr` home-row mods (220 ms, quick-tap 175 ms, balanced, opposite-hand trigger) | `MT(..., HML/HMR)` with `permissive_hold + unilateral_tap` |
-| `mol` / `mor` layer-tap (220 ms, quick-tap 175 ms) | `LT(..., MOL/MOR)` with `permissive_hold + unilateral_tap` |
+| `hml` / `hmr` home-row mods (220 ms, quick-tap 175 ms, balanced, opposite-hand trigger) | `MT(..., HOLD)` with `permissive_hold + unilateral_tap` |
+| `mol` / `mor` layer-tap (220 ms, quick-tap 175 ms) | `LT(..., HOLD)` with `permissive_hold + unilateral_tap` |
 | `tap2_macro A B` | 8 static RMK macros (`Macro(0)`..`Macro(7)`) |
 | `&bt BT_SEL 0..4` | `User0`..`User4` (`num_ble_profiles = 5`) |
 | `&bt BT_CLR` / `&bt BT_CLR_ALL` | `User7` (clears current profile bond; see limitations) |
@@ -48,11 +48,17 @@ Behavior mapping:
 | `&bootloader` | `Bootloader` |
 | `&to 0` / `&to 1` | `TO(0)` / `TO(1)` |
 
+All four ZMK hold-tap behaviors share one RMK `HOLD` profile. Shared timing
+(`hold_timeout`, `quick_tap_timeout`, `gap_timeout`, `enable_flow_tap`,
+`prior_idle_time`) lives in `[behavior.morse]`; `AS` overrides only its
+auto-shift timings.
+
 ### Known RMK-vs-ZMK differences
 
 - **`BT_CLR_ALL`**: RMK's user key `User(N+2)` clears only the selected BLE
   profile bond, not all bonds. Both ZMK clear keys map to `User7`; use rmk-gui
-  to forget individual profiles or `ClearEeprom` for a full reset.
+  to forget individual profiles. `ClearEeprom` clears **all** RMK storage
+  (settings, keymap, layout), so it is not equivalent to `BT_CLR_ALL`.
 - **`OUT_BLE` / `OUT_USB`**: RMK exposes a toggle (`User(N+3)`) instead of
   explicit selection, so both keys map to `User8`.
 - **`require-prior-idle-ms`**: RMK has a single global `prior_idle_time`.
@@ -86,6 +92,20 @@ shapes, so rmk-gui renders the 46-key Velvet physical layout and can edit
 keymap, layers, macros, tap-hold profiles and behavior settings live. Hold
 `Tab` + `Q` (matrix `(0,0)` and `(0,1)`) to unlock bootloader/storage/matrix
 operations.
+
+### Reset / recovery (RMK-native)
+
+- **Forget one host**: `User7` (Fun layer) clears the selected BLE profile bond;
+  rmk-gui can also forget individual profiles.
+- **Full storage reset**: hold the unlock chord `Tab` + `Q` (matrix `(0,0)` and
+  `(0,1)`), then run rmk-gui's storage reset (Rynk `StorageReset`).
+- **One-shot reset build**: set `[storage] clear_storage = true` (and
+  `clear_layout = true` to reset the layout as well) in `keyboard.toml`, flash,
+  then remove the flags.
+- **`ClearEeprom` key action**: RMK-native action that clears all storage;
+  assign it via rmk-gui or `keyboard.toml` if a physical reset key is desired.
+
+RMK needs no ZMK-style `settings_reset` firmware target.
 
 ## Build
 

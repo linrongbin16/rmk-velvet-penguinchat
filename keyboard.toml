@@ -38,7 +38,7 @@ map = """
 (0,0,L,@s85) (0,1,L,@s85) (0,2,L,@s47) (0,3,L,@s22) (0,4,L,@s47) (0,5,L,@s47)   [6.5]   (0,6,R,@s47) (0,7,R,@s47) (0,8,R,@s22) (0,9,R,@s47) (0,10,R,@s85) (0,11,R,@s85)
 (1,0,L,@s85) (1,1,L,@s85) (1,2,L,@s47) (1,3,L,@s22) (1,4,L,@s47) (1,5,L,@s47)   [6.5]   (1,6,R,@s47) (1,7,R,@s47) (1,8,R,@s22) (1,9,R,@s47) (1,10,R,@s85) (1,11,R,@s85)
 (2,0,L,@s85) (2,1,L,@s85) (2,2,L,@s47) (2,3,L,@s22) (2,4,L,@s47) (2,5,L,@s47)   [6.5]   (2,6,R,@s47) (2,7,R,@s47) (2,8,R,@s22) (2,9,R,@s47) (2,10,R,@s85) (2,11,R,@s85)
-(3,1,L,@t1) (3,2,L,@t2) (3,3,L,@t3) (3,4,L,@t4) (3,5,L,@t5) (3,6,R,@t6) (3,7,R,@t7) (3,8,R,@t8) (3,9,R,@t9) (3,10,R,@t10)
+[r=30@(-0.5,-0.78)] (3,1,L,@t1) [r=0] (3,2,L,@t2) (3,3,L,@t3) (3,4,L,@t4) [r=15@(-0.5,-0.78)] (3,5,L,@t5) [r=-15@(-0.5,-0.78)] (3,6,R,@t6) [r=0] (3,7,R,@t7) (3,8,R,@t8) (3,9,R,@t9) [r=-30@(-0.5,-0.78)] (3,10,R,@t10) [r=0]
 """
 
 [layout.shapes]
@@ -46,18 +46,20 @@ map = """
 s85 = { y = 0.85 }
 s47 = { y = 0.47 }
 s22 = { y = 0.22 }
-# Thumb row: per-key shape offsets so the walker's cursor (i+0.5, 3.5)
-# lands on each ZMK physical-layout center; rotation is about the key center.
-t1 = { x = 8.65, y = -3.0, r = 30.0 }
+# Thumb row: offsets place each key's pre-swing center at its ZMK flat-layout
+# coordinate relative to the walker cursor (i+0.5, 3.5). The map's
+# [r=deg@(-0.5,-0.78)] regions swing both center and orientation about ZMK's
+# shared thumb pivot; shape angles stay 0 because region and shape angles add.
+t1 = { x = 8.65, y = -3.0 }
 t2 = { x = 1.0, y = 0.47 }
 t3 = { x = 1.0, y = 0.22 }
 t4 = { x = 1.5, y = 1.1 }
-t5 = { x = 2.85, y = -0.68, r = 15.0 }
-t6 = { x = 5.0, y = 4.35, r = -15.0 }
+t5 = { x = 2.85, y = -0.68 }
+t6 = { x = 5.0, y = 4.35 }
 t7 = { x = 7.0, y = 1.1 }
 t8 = { x = 7.5, y = 0.22 }
 t9 = { x = 7.5, y = 0.47 }
-t10 = { x = -2.75, y = 6.72, r = -30.0 }
+t10 = { x = -2.75, y = 6.72 }
 
 [keymap]
 layers = 8
@@ -67,9 +69,9 @@ layers = 8
 name = "Qwer_Mac"
 keys = """
 Tab      Q  W                    E                      R                T               Y                              U                I                        O                   P               CapsLock
-LCtrl    A  MT(S, LAlt, HML)    MT(D, LShift, HML)    F                G               H                              J                MT(K, RShift, HMR)       MT(L, RAlt, HMR)    TH(Semicolon, SHIFTED(Semicolon), AS)  RCtrl
+LCtrl    A  MT(S, LAlt, HOLD)    MT(D, LShift, HOLD)    F                G               H                              J                MT(K, RShift, HOLD)       MT(L, RAlt, HOLD)    TH(Semicolon, SHIFTED(Semicolon), AS)  RCtrl
 LGui     Z  X                    C                      V                B               N                              M                Comma                    Dot                 TH(Slash, SHIFTED(Slash), AS)          RGui
-            LT(3, Backslash, MOR) No                  No                LT(2, Escape, MOL) LT(6, Space, MOR) LT(4, Enter, MOR) LT(5, Backspace, MOR) No  No  TH(Quote, SHIFTED(Quote), AS)
+            LT(3, Backslash, HOLD) No                  No                LT(2, Escape, HOLD) LT(6, Space, HOLD) LT(4, Enter, HOLD) LT(5, Backspace, HOLD) No  No  TH(Quote, SHIFTED(Quote), AS)
 """
 
 # Layer 1: Qwer-Win (same as Qwer-Mac except Space holds Edit-Win)
@@ -77,9 +79,9 @@ LGui     Z  X                    C                      V                B      
 name = "Qwer_Win"
 keys = """
 Tab      Q  W                    E                      R                T               Y                              U                I                        O                   P               CapsLock
-LCtrl    A  MT(S, LAlt, HML)    MT(D, LShift, HML)    F                G               H                              J                MT(K, RShift, HMR)       MT(L, RAlt, HMR)    TH(Semicolon, SHIFTED(Semicolon), AS)  RCtrl
+LCtrl    A  MT(S, LAlt, HOLD)    MT(D, LShift, HOLD)    F                G               H                              J                MT(K, RShift, HOLD)       MT(L, RAlt, HOLD)    TH(Semicolon, SHIFTED(Semicolon), AS)  RCtrl
 LGui     Z  X                    C                      V                B               N                              M                Comma                    Dot                 TH(Slash, SHIFTED(Slash), AS)          RGui
-            LT(3, Backslash, MOR) No                  No                LT(2, Escape, MOL) LT(7, Space, MOR) LT(4, Enter, MOR) LT(5, Backspace, MOR) No  No  TH(Quote, SHIFTED(Quote), AS)
+            LT(3, Backslash, HOLD) No                  No                LT(2, Escape, HOLD) LT(7, Space, HOLD) LT(4, Enter, HOLD) LT(5, Backspace, HOLD) No  No  TH(Quote, SHIFTED(Quote), AS)
 """
 
 # Layer 2: Fun
@@ -193,26 +195,26 @@ operations = [
 ]
 
 [behavior.morse]
-# ZMK per-behavior require-prior-idle-ms values are 100 (auto-shift) and
-# 60 (home-row mods / layer-taps). RMK has one global prior_idle_time.
+# RMK-native defaults shared by all tap-hold actions; profiles override only
+# what differs. `prior_idle_time` is global in RMK (ZMK had per-behavior 100/60ms).
 enable_flow_tap = true
 prior_idle_time = "60ms"
 hold_timeout = "220ms"
+quick_tap_timeout = "175ms"
 gap_timeout = "250ms"
 
 [behavior.morse.profiles]
-# Auto-shift: tap = unshifted key, hold = shifted key (ZMK flavor tap-preferred).
-AS  = { normal_mode = true, hold_timeout = "170ms", quick_tap_timeout = "130ms", enable_flow_tap = true }
-# Home-row mods / layer-taps: ZMK flavor balanced + opposite-hand hold trigger
-# + hold-trigger-on-release => RMK permissive_hold + unilateral_tap.
-HML = { permissive_hold = true, unilateral_tap = true, hold_timeout = "220ms", quick_tap_timeout = "175ms", enable_flow_tap = true }
-HMR = { permissive_hold = true, unilateral_tap = true, hold_timeout = "220ms", quick_tap_timeout = "175ms", enable_flow_tap = true }
-MOL = { permissive_hold = true, unilateral_tap = true, hold_timeout = "220ms", quick_tap_timeout = "175ms", enable_flow_tap = true }
-MOR = { permissive_hold = true, unilateral_tap = true, hold_timeout = "220ms", quick_tap_timeout = "175ms", enable_flow_tap = true }
+# Auto-shift: tap = unshifted key, hold = shifted key (tap-preferred).
+AS = { normal_mode = true, hold_timeout = "170ms", quick_tap_timeout = "130ms" }
+# Home-row mods and layer-taps share one RMK profile; `unilateral_tap` keeps
+# same-hand taps as taps and `permissive_hold` resolves holds on the other key.
+HOLD = { permissive_hold = true, unilateral_tap = true }
 
 [storage]
 enabled = true
 # ZMK `nrf52840-nosd` storage partition: 0xd4000..0xf4000 (128 KiB = 32 x 4 KiB).
+# RMK-native reset: Rynk `StorageReset` after unlocking Tab+Q, or set
+# `clear_storage = true` / `clear_layout = true` for a one-shot reset build.
 start_addr = 0xD4000
 num_sectors = 32
 
