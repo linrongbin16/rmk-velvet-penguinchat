@@ -70,7 +70,7 @@ keys = """
 Tab      Q  W                    E                      R                T               Y                              U                I                        O                   P               CapsLock
 LCtrl    A  MT(S, LAlt, HOLD)    MT(D, LShift, HOLD)    F                G               H                              J                MT(K, RShift, HOLD)       MT(L, RAlt, HOLD)    TH(Semicolon, SHIFTED(Semicolon), AS)  RCtrl
 LGui     Z  X                    C                      V                B               N                              M                Comma                    Dot                 TH(Slash, SHIFTED(Slash), AS)          RGui
-            LT(3, Backslash, THUMB) No                 No                LT(2, Escape, HOLD) LT(6, Space, THUMB) LT(4, Enter, HOLD) LT(5, Backspace, HOLD) No  No  TH(Quote, SHIFTED(Quote), AS)
+            LT(3, Backslash, THUMB) No                 No                LT(2, Escape, THUMB) LT(6, Space, THUMB) LT(4, Enter, THUMB) LT(5, Backspace, THUMB) No  No  TH(Quote, SHIFTED(Quote), AS)
 """
 
 # Layer 1: Qwer-Win (same as Qwer-Mac except Space holds Edit-Win)
@@ -80,7 +80,7 @@ keys = """
 Tab      Q  W                    E                      R                T               Y                              U                I                        O                   P               CapsLock
 LCtrl    A  MT(S, LAlt, HOLD)    MT(D, LShift, HOLD)    F                G               H                              J                MT(K, RShift, HOLD)       MT(L, RAlt, HOLD)    TH(Semicolon, SHIFTED(Semicolon), AS)  RCtrl
 LGui     Z  X                    C                      V                B               N                              M                Comma                    Dot                 TH(Slash, SHIFTED(Slash), AS)          RGui
-            LT(3, Backslash, THUMB) No                 No                LT(2, Escape, HOLD) LT(7, Space, THUMB) LT(4, Enter, HOLD) LT(5, Backspace, HOLD) No  No  TH(Quote, SHIFTED(Quote), AS)
+            LT(3, Backslash, THUMB) No                 No                LT(2, Escape, THUMB) LT(7, Space, THUMB) LT(4, Enter, THUMB) LT(5, Backspace, THUMB) No  No  TH(Quote, SHIFTED(Quote), AS)
 """
 
 # Layer 2: Fun
@@ -207,8 +207,10 @@ gap_timeout = "250ms"
 AS = { normal_mode = true, hold_timeout = "170ms", quick_tap_timeout = "130ms" }
 # Home-row mods and Fun/Num/Sym favor taps on same-hand rolls.
 HOLD = { permissive_hold = true, unilateral_tap = true }
-# Nav and Edit need fast same-hand chords with the left thumb.
-THUMB = { permissive_hold = true, unilateral_tap = false }
+# Thumb layer-taps should become holds as soon as another key is pressed,
+# including same-hand fingers. Disable flow-tap and unilateral-tap so a thumb
+# hold is not converted back to a tap during a chord.
+THUMB = { enable_flow_tap = false, hold_on_other_press = true, unilateral_tap = false, hold_timeout = "200ms" }
 
 [storage]
 # Storage partition: 0xd4000..0xf4000 (128 KiB = 32 x 4 KiB).
