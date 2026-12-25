@@ -205,12 +205,11 @@ gap_timeout = "250ms"
 [behavior.morse.profiles]
 # Auto-shift: tap = unshifted key, hold = shifted key (tap-preferred).
 AS = { normal_mode = true, hold_timeout = "170ms", quick_tap_timeout = "130ms" }
-# Home-row mods and Fun/Num/Sym favor taps on same-hand rolls.
+# Home-row mods favor taps on same-hand rolls.
 HOLD = { permissive_hold = true, unilateral_tap = true }
-# Thumb layer-taps should become holds as soon as another key is pressed,
-# including same-hand fingers. Disable flow-tap and unilateral-tap so a thumb
-# hold is not converted back to a tap during a chord.
-THUMB = { enable_flow_tap = false, hold_on_other_press = true, unilateral_tap = false, hold_timeout = "200ms" }
+# Thumb keys inherit flow tap. Only a complete opposite-hand tap can
+# activate the layer before the timeout.
+THUMB = { permissive_hold = true, unilateral_tap = true }
 
 [storage]
 # Storage partition: 0xd4000..0xf4000 (128 KiB = 32 x 4 KiB).

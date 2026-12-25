@@ -19,7 +19,7 @@ RMK can erase saved ZMK pairings on first boot because both use the same storage
 
 ## Default shortcuts
 
-Hold **Esc** for the Fun layer. Wait 200 ms before tapping a left-hand key.
+Hold **Esc** for the Fun layer. Wait 220 ms before tapping a left-hand key.
 
 | Key on the Fun layer | Action |
 | --- | --- |
@@ -31,7 +31,10 @@ Hold **Esc** for the Fun layer. Wait 200 ms before tapping a left-hand key.
 | `Tab` | Enter the left half's bootloader when you release `Tab` |
 
 Hold **Backslash** for Nav, **Space** for Edit, **Enter** for Num, or
-**Backspace** for Sym. Nav and Edit support quick combinations with either hand.
+**Backspace** for Sym. For same-hand shortcuts, hold the thumb key for 220 ms
+before pressing the next key. For faster cross-hand shortcuts, press and release
+the other key while holding the thumb key. During typing, a thumb key pressed
+within 60 ms of the previous letter counts as a tap.
 
 ## Customize or reset
 
