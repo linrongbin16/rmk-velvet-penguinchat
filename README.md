@@ -19,7 +19,7 @@ RMK can erase saved ZMK pairings on first boot because both use the same storage
 
 ## Default shortcuts
 
-Hold **Esc** for the Fun layer. Wait 220 ms before tapping a left-hand key.
+Hold **Esc** for the Fun layer. Wait 200 ms before tapping a left-hand key.
 
 | Key on the Fun layer | Action |
 | --- | --- |
